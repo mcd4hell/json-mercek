@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="İki JSON belgesini tarayıcında karşılaştır ve değişen alanları gör."
+    />
+    <title>JSON Mercek</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <div>
+          <h1>JSON <span>Mercek</span></h1>
+          <p>
+            İki JSON’u karşılaştır. Değişen alanları yollarıyla gör, raporu
+            indir.
+          </p>
+        </div>
+        <button type="button" id="sample" class="button">Örneği yükle</button>
+      </header>
+      <section class="editors" aria-label="Karşılaştırılacak belgeler">
+        <div class="editor">
+          <div class="editor-head">
+            <label for="before"><span class="letter">A</span> Önce</label>
+            <label class="file"
+              ><input
+                type="file"
+                id="file-before"
+                accept=".json,application/json"
+              /><span>Dosya seç</span></label
+            >
+          </div>
+          <textarea
+            id="before"
+            placeholder="İlk JSON’u yapıştır"
+            spellcheck="false"
+          ></textarea>
+          <p id="error-before" class="error" role="alert"></p>
+        </div>
+        <div class="editor">
+          <div class="editor-head">
+            <label for="after"><span class="letter">B</span> Sonra</label>
+            <label class="file"
+              ><input
+                type="file"
+                id="file-after"
+                accept=".json,application/json"
+              /><span>Dosya seç</span></label
+            >
+          </div>
+          <textarea
+            id="after"
+            placeholder="İkinci JSON’u yapıştır"
+            spellcheck="false"
+          ></textarea>
+          <p id="error-after" class="error" role="alert"></p>
+        </div>
+      </section>
+      <div class="actions">
+        <button type="button" id="compare" class="button primary">
+          Karşılaştır
+        </button>
+        <button type="button" id="swap" class="button">
+          A ile B’yi değiştir
+        </button>
+        <p>İşlem tarayıcıda yapılır.</p>
+      </div>
+      <section class="report" aria-labelledby="report-heading">
+        <div class="report-head">
+          <div>
+            <h2 id="report-heading">Farklar</h2>
+            <p id="status" aria-live="polite"></p>
+          </div>
+          <button type="button" id="download" class="button" disabled>
+            Raporu indir
+          </button>
+        </div>
+        <div class="filters" role="group" aria-label="Fark türü">
+          <button type="button" data-filter="all" aria-pressed="true">
+            Tümü
+          </button>
+          <button type="button" data-filter="added" aria-pressed="false">
+            Eklenen
+          </button>
+          <button type="button" data-filter="removed" aria-pressed="false">
+            Silinen
+          </button>
+          <button type="button" data-filter="changed" aria-pressed="false">
+            Değişen
+          </button>
+        </div>
+        <div class="entries" id="entries"></div>
+      </section>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
